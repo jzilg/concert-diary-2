@@ -19,9 +19,9 @@ export const getAuthenticatedUser = async (
 }
 
 export const validateToken = (incomingToken: string) =>
-  incomingToken !== config.registerToken
+  incomingToken === config.registerToken
 
-export const userAlreadyExists = async (incomingUsername: string) =>
+export const checkIfUserAlreadyExists = async (incomingUsername: string) =>
   usersProvider.getUserByField('username', incomingUsername) !== undefined
 
 export const createNewUser = async (username: string, password: string) => {

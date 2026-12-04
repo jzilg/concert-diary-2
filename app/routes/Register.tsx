@@ -4,7 +4,11 @@ import Button from '~/components/Button'
 import Input from '~/components/Input'
 import NavLink from '~/components/NavLink'
 import { extractStringFromBody } from '~/helpers/extractFromBody'
-import { createNewUser, userAlreadyExists, validateToken } from '~/logic/user'
+import {
+  checkIfUserAlreadyExists,
+  createNewUser,
+  validateToken,
+} from '~/logic/user'
 import type { Route } from './+types/Register'
 
 export const meta: Route.MetaFunction = () => [
@@ -17,11 +21,11 @@ export const action = async ({ request }: Route.ActionArgs) => {
   const password = extractStringFromBody(body)('password')
   const token = extractStringFromBody(body)('token')
 
-  if (validateToken(token)) {
+  if (!validateToken(token)) {
     return data('Incorrect token', { status: 401 })
   }
 
-  if (await userAlreadyExists(username)) {
+  if (await checkIfUserAlreadyExists(username)) {
     return data('Username already exists', { status: 409 })
   }
 
